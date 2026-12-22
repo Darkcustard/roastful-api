@@ -1,0 +1,4 @@
+
+# Ignore build and module directories
+**/node_modules
+frontend/.next

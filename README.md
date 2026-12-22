@@ -31,6 +31,8 @@ A coffee bean roast logging webapp and API
 
 ## Requirements 
 
+- Node & npm
+- Docker
 
 ## Installation
 
