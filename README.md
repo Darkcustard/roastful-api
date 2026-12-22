@@ -38,3 +38,15 @@ A coffee bean roast logging webapp and API
 
 
 ## Usage 
+
+### Backend 
+
+| Action | Command |
+| --- | --- |
+| Run backend | ```npm run dev``` |
+
+### Frontend 
+
+| Action | Command |
+| --- | --- |
+| Run frontend | ```npm run dev``` |
