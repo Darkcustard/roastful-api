@@ -1,0 +1,52 @@
+
+name: roastful-api
+
+services:
+
+  database:
+    image: postgres:18
+
+    environment: 
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - dbdata:/var/lib/postgresql
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d appdb"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+
+  frontend:
+    build: ./frontend
+    
+    ports:
+      - "8080:3000"
+
+    volumes:
+      - ./frontend/app:/frontend/app
+
+
+  backend:
+    build: ./backend
+
+    volumes:
+      - ./backend/app:/backend/app
+
+    depends_on:
+      database:
+        condition: service_healthy
+
+volumes:
+  dbdata:
+
+
+    
+               
