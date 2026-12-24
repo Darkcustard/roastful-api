@@ -28,25 +28,71 @@ A coffee bean roast logging webapp and API
 - Add the temperature curve, either typed in or uploaded as a CSV, and show it as a chart
 - Add tasting notes and a score a few days late
 
-
 ## Requirements 
 
 - Node & npm
-- Docker
+- Docker & Docker compose (Sometimes a separate package)
 
 ## Installation
+
+1. Clone repository
+```bash
+git clone git@github.com:Darkcustard/roastful-api.git
+cd roastful-api
+```
+
+2. Setup environemnt variables
+```bash
+# Make sure to change defaults as they are publically available on github
+cp .env-example .env
+```
+
+3. Build docker images
+```bash 
+# First time setup will take longer but docker cache speeds up subsequent builds
+sudo docker compose build 
+```
 
 
 ## Usage 
 
-### Backend 
+This setup uses 3 docker containers: *frontend*, *backend* and *database*.
+Both *frontend* and *backend* mount `frontend/app` and `backend/app` within their respective containers to have changes instantly reflect on the UI/backend without needing to rebuild the images each time.
+
+If other files that aren't source code are added/change then restart the docker containers to have changes reflect. Due to how docker caches steps in Dockerfiles, this shouldn't take long at all. *Note: if this proves to be cumbersome while developing a better solution will be found.*
+
+### Running codebase with docker
+
+- Start docker containers 
+```bash 
+sudo docker compose up -d --build
+```
+
+- Stop docker containers 
+```bash 
+# Add -v flag to remove local volumes and get a clean db 
+sudo docker compose down
+```
+
+- Check docker container status
+```bash 
+# Shows each running container and it's status 
+sudo docker compose ps
+
+# If you notice a contaienr missing, it's probably encountered an error.
+# You can inspect the logs with the following:
+sudo docker compose logs <frontend | backend | database>
+```
+
+
+### Running codebase without docker 
+
+Currently, the repository doesn't have a proper mono-repo structure with shared dependencies and a parent package.json in the root directory. therefore most commands must be run from within their corrisponding directory. 
+
+To run commands pertaining to the backend, ```cd backend``` first and the same is true with the frontend.
 
 | Action | Command |
 | --- | --- |
 | Run backend | ```npm run dev``` |
-
-### Frontend 
-
-| Action | Command |
-| --- | --- |
 | Run frontend | ```npm run dev``` |
+| Install dependencies | ```npm ci``` |
