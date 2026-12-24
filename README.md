@@ -37,7 +37,12 @@ A coffee bean roast logging webapp and API
 
 1. Clone repository
 ```bash
+# SSH
 git clone git@github.com:Darkcustard/roastful-api.git
+
+# HTTPS
+git clone https://github.com/Darkcustard/roastful-api.git
+
 cd roastful-api
 ```
 
@@ -79,17 +84,18 @@ sudo docker compose down
 # Shows each running container and it's status 
 sudo docker compose ps
 
-# If you notice a contaienr missing, it's probably encountered an error.
+# If you notice a container missing, it's probably encountered an error.
 # You can inspect the logs with the following:
-sudo docker compose logs <frontend | backend | database>
+sudo docker compose logs <frontend|backend|database>
 ```
 
 
 ### Running codebase without docker 
 
-Currently, the repository doesn't have a proper mono-repo structure with shared dependencies and a parent package.json in the root directory. therefore most commands must be run from within their corrisponding directory. 
+Currently, the repository doesn't have a proper mono-repo structure with shared dependencies and a parent package.json in the root directory. Most commands must therefore be run from within their corrisponding directory. 
 
-To run commands pertaining to the backend, ```cd backend``` first and the same is true with the frontend.
+To run commands pertaining to the backend ```cd backend``` first.
+To run commands pertaining to the frontend ```cd frontend``` first.
 
 | Action | Command |
 | --- | --- |
