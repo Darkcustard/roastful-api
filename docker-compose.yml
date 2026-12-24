@@ -37,8 +37,14 @@ services:
   backend:
     build: ./backend
 
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@database:5432/${POSTGRES_DB}
+
+    ports:
+      - "8081:3000"
+
     volumes:
-      - ./backend/app:/backend/app
+      - ./backend/src:/backend/src
 
     depends_on:
       database:

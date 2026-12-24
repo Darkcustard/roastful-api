@@ -4,3 +4,4 @@
 frontend/.next
 frontend/AGENTS.md
 .env
+**/dist

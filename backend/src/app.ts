@@ -1,4 +1,7 @@
 import express, { type Express, type Request, type Response } from 'express';
+import { db } from "./prisma/db.js";
+
+
 
 const app: Express = express();
 

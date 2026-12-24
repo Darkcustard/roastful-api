@@ -101,4 +101,11 @@ To run commands pertaining to the frontend ```cd frontend``` first.
 | --- | --- |
 | Run backend | ```npm run dev``` |
 | Run frontend | ```npm run dev``` |
-| Install dependencies | ```npm ci``` |
+| Install dependencies | ```npm ci``` | 
+
+### Utility and maintenance
+
+| Action | Command |
+| --- | --- |
+| Open shell in container | ```sudo docker compose exec <backend/frontend> bash``` |
+
