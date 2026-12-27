@@ -6,21 +6,64 @@ capabilities {
 }
 
 model User {
+
+  // Primary and foreign keys 
   id        Int                @id @default(autoincrement())
+
+  // User information   
   email     String             @unique
-  username  String?
+  passwordHash String
   name      String?
-  posts     Post[]
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+
+  roasts    Roast[]
 }
 
-model Post {
+model Roast {
+
+  // Primary and foreign keys 
   id        Int                @id @default(autoincrement())
-  title     String
-  content   String?
-  author    User               @relation(fields: [authorId], references: [id])
-  authorId  Int
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+  userId    Int 
+  user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Roast infomation
+  date      DateTime
+  bean      String 
+  origin    String 
+  weightIn  Decimal
+  weightOut Decimal
+  totalTime Decimal 
+  firstCrackTime Decimal
+  endTemperature Decimal
+  
+  readings Reading[] 
+  reviews Review[]
+  reviewCriteria String[]
+
+}
+
+model Reading {
+  
+  // Primary and foreign keys 
+  id        Int                @id @default(autoincrement())
+  roastId   Int 
+  roast     Roast              @relation(fields: [roastId], references: [id], onDelete: Cascade)
+
+  // Reading data
+  temperature Decimal 
+  timestamp Decimal
+
+  @@unique([roastId, timestamp])
+}
+
+model Review {
+
+  // Primary and foreign keys 
+  id        Int                @id @default(autoincrement())  
+  roastId   Int 
+  roast     Roast              @relation(fields: [roastId], references: [id], onDelete: Cascade)
+  
+  // Review data 
+  date      DateTime           @default(now())
+  note     String 
+  score    Decimal
 }
